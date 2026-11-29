@@ -91,7 +91,7 @@ ul.ev li:first-child{border-top:0}
 .qt #qnext{width:34px;padding:5px 0;font-size:16px}
 .qtext{text-align:center;padding:14px 10px 8px;margin:6px 0 4px;text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
 .qs{margin-top:6px;font-size:11.5px;opacity:.55}
-.q{font-size:20px;line-height:1.5;font-family:Georgia,serif}
+.q{font-size:20px;line-height:1.5;font-family:Georgia,"Noto Serif","Times New Roman",serif}
 .qen{margin-top:8px;font-size:13.5px;opacity:.75;font-style:italic}
 .qa{margin-top:8px;font-size:13px;color:var(--gold)}
 .small{font-size:13px;opacity:.85;line-height:1.5}
@@ -303,8 +303,10 @@ function fetchT(url, ms){
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 7000);
   return fetch(url, { signal: c.signal }).then(r => { clearTimeout(t); if (!r.ok) throw 0; return r.json(); });
 }
+const fixTxt = t => String(t || "").normalize("NFC").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 function paintQuote(vi, en, au, st){
   if (!$("qv")) return;
+  vi = fixTxt(vi); en = fixTxt(en); au = fixTxt(au);
   $("qv").textContent = "“" + (vi || en) + "”";
   $("qe").textContent = vi && en && vi !== en ? en : "";
   $("qa").textContent = au ? "— " + au : "";
