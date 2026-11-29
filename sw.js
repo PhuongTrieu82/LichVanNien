@@ -1,4 +1,4 @@
-const CACHE = "lich-van-nien-v5";
+const CACHE = "lich-van-nien-v6";
 const SHELL = ["./", "./index.html", "./manifest.json", "./quotes.js", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
